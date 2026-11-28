@@ -1,0 +1,21 @@
+# The CI race (Wheelmachine against GitHub's own runners): the same Docker build our CI runs for this repository, on
+# GitHub's standard Linux runner, with GitHub's own layer cache as a project would set it up.
+name: race
+on:
+  push:
+    branches: ["race", "race-*"]
+  workflow_dispatch:
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: excalidraw:race
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
