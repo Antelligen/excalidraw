@@ -4,3 +4,4 @@ only = ["own"]
 [[steps]]
 name = "docker build"
 run = "docker build -t excalidraw:race ."
+# warmed again, its worker's Docker running
